@@ -20,6 +20,8 @@ The DMG and ZIP files are written to `release/`. Use `dist:mac:arm64` for Apple 
 
 The `Build Mac downloads` GitHub Actions workflow builds Apple silicon and Intel installers. Run it manually for test artifacts. Push a tag named `set-piece-pro-v*` to build the installers and attach them to a GitHub Release.
 
+This repository is private. Only invited collaborators can download its releases; invite testers or change the repository visibility if you want broader distribution.
+
 These first installers are unsigned. macOS Gatekeeper may prevent opening them until the user control-clicks the app and chooses **Open**. A trusted customer installer needs an Apple Developer ID Application certificate and Apple notarization configured as GitHub Actions secrets. Do not add those credentials to the repository or source code.
 
 ## Account data and access
