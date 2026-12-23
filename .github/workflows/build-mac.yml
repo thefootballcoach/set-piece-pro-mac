@@ -68,4 +68,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ github.ref_name }}
-        run: gh release create "$TAG_NAME" release/*.dmg release/*.zip --title "Set Piece Pro for Mac $TAG_NAME" --notes "Download the installer for your Mac: Apple silicon (arm64) or Intel (x64). These installers are unsigned; see the repository README for the first-open instructions."
+        run: |
+          gh release create "$TAG_NAME" release/*.dmg release/*.zip \
+            --title "Set Piece Pro for Mac $TAG_NAME" \
+            --notes "Download the installer for your Mac: Apple silicon (arm64) or Intel (x64). These installers are unsigned; see the repository README for the first-open instructions."
