@@ -1,0 +1,49 @@
+{
+  "name": "set-piece-pro-mac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Set Piece Pro desktop app for macOS",
+  "main": "src/main.cjs",
+  "author": "The Football Coach",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.26.1",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.cjs && node --check src/navigation.cjs && node --test src/navigation.test.cjs",
+    "dist:mac": "sh src/create-icon.sh && electron-builder --mac dmg zip",
+    "dist:mac:arm64": "sh src/create-icon.sh && electron-builder --mac dmg zip --arm64",
+    "dist:mac:x64": "sh src/create-icon.sh && electron-builder --mac dmg zip --x64"
+  },
+  "devDependencies": {
+    "electron": "^42.11.16",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.replit.setpiecepro.mac",
+    "productName": "Set Piece Pro",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/main.cjs",
+      "src/navigation.cjs",
+      "src/offline.html",
+      "src/app-icon.png",
+      "src/icon.icns",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "src/icon.icns",
+      "category": "public.app-category.education",
+      "target": ["dmg", "zip"],
+      "artifactName": "Set-Piece-Pro-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Set Piece Pro",
+      "contents": [
+        { "x": 160, "y": 180 },
+        { "x": 480, "y": 180, "type": "link", "path": "/Applications" }
+      ]
+    }
+  }
+}
